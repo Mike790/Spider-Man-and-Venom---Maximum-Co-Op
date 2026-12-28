@@ -1,0 +1,5 @@
+grab 969 0x1e40 10ab:804e,258,190,141,3,0,15 0xb3b
+fell 6 1e40:2000,230,190,141,68,8000,f 0xffff 0xffff
+removed 0 1e40:2000,230,190,141,68,8000,f 0xffff 0xffff
+PASS recovery on port 2
+Map_LoROMMap

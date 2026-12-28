@@ -1,0 +1,15 @@
+ROM 21af73b8d7d4efd01cb26d0edd8452c727606c9ccc713ea67f185b88a9998cce hero 0 mode 0 step 2486 camera 1152
+trial 0 displays 1700 unchanged 2 peak100 1
+trial 1 displays 1700 unchanged 0 peak100 0
+trial 2 displays 1700 unchanged 0 peak100 0
+trial 3 displays 1700 unchanged 0 peak100 0
+trial 4 displays 1700 unchanged 0 peak100 0
+trial 5 displays 1700 unchanged 0 peak100 0
+trial 6 displays 1700 unchanged 2 peak100 2
+trial 7 displays 1700 unchanged 0 peak100 0
+trial 8 displays 1700 unchanged 0 peak100 0
+trial 9 displays 1700 unchanged 0 peak100 0
+trial 10 displays 1700 unchanged 4 peak100 3
+trial 11 displays 1700 unchanged 0 peak100 0
+SUMMARY 0 0 12 20400 8 1893 7 1 648 18 0
+Map_LoROMMap

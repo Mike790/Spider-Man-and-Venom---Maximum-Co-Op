@@ -1,0 +1,35 @@
+ROM 7456b210006cf65bf7be84b92fab0f02c4c1383f467dfe4f9dae4c4bd0abb886 hero 1 mode 1 step 2386 camera 1152
+trial 0 displays 1700 unchanged 91 peak100 31
+trial 1 displays 1700 unchanged 13 peak100 12
+trial 2 displays 1700 unchanged 12 peak100 7
+trial 3 displays 1700 unchanged 57 peak100 26
+trial 4 displays 1700 unchanged 66 peak100 27
+trial 5 displays 1700 unchanged 257 peak100 49
+trial 6 displays 1700 unchanged 45 peak100 14
+trial 7 displays 1700 unchanged 16 peak100 16
+trial 8 displays 1700 unchanged 28 peak100 14
+trial 9 displays 1700 unchanged 30 peak100 14
+trial 10 displays 1700 unchanged 73 peak100 28
+trial 11 displays 1700 unchanged 121 peak100 39
+trial 12 displays 1700 unchanged 57 peak100 26
+trial 13 displays 1700 unchanged 18 peak100 15
+trial 14 displays 1700 unchanged 27 peak100 13
+trial 15 displays 1700 unchanged 31 peak100 12
+trial 16 displays 1700 unchanged 72 peak100 28
+trial 17 displays 1174 unchanged 152 peak100 35
+trial 18 displays 1700 unchanged 65 peak100 24
+trial 19 displays 1700 unchanged 19 peak100 16
+trial 20 displays 1700 unchanged 33 peak100 25
+trial 21 displays 1700 unchanged 95 peak100 34
+trial 22 displays 1700 unchanged 66 peak100 26
+LOCK 23 829 0xce3 0x0 0x0
+trial 23 displays 830 unchanged 99 peak100 32
+trial 24 displays 1700 unchanged 60 peak100 28
+trial 25 displays 1700 unchanged 19 peak100 16
+trial 26 displays 1700 unchanged 10 peak100 7
+trial 27 displays 1700 unchanged 87 peak100 29
+trial 28 displays 1700 unchanged 103 peak100 30
+LOCK 29 690 0xca2 0x1 0x0
+trial 29 displays 691 unchanged 25 peak100 9
+SUMMARY 1 1 30 48595 1847 6612 1307 13 1424 12 2
+Map_LoROMMap

@@ -1,0 +1,31 @@
+First hero, All Stages 0 1
+0 256 288 336 3 3 48 48 1 0 0 211
+500 341 504 502 3 3 48 48 1 0 0 712
+1000 445 584 580 3 3 48 48 1 0 0 1213
+1500 624 793 793 3 3 48 48 1 0 0 1705
+2000 781 957 957 3 3 48 48 1 0 0 2201
+2500 1152 1286 1282 3 3 48 48 1 0 0 2702
+3000 944 1108 1099 3 3 48 48 1 0 0 3202
+3500 1152 1375 1372 3 3 48 48 1 0 0 3703
+4000 1408 1574 1572 3 3 48 48 1 0 0 4204
+4500 1408 1471 1474 3 3 44 48 1 0 0 4662
+5000 1408 1621 1619 3 3 44 48 1 0 0 5155
+5500 1408 1618 1617 3 3 38 48 1 0 0 5650
+6000 1408 1623 1619 3 3 38 48 1 0 0 6146
+6500 1408 1622 1617 3 3 27 48 1 0 0 6647
+7000 384 602 1617 3 3 0 48 0 0 16384 0
+7245 0x4
+Climb ready 375
+11 P1 state, HP, lives, invulnerability, Y, partner Y 0xe8 0x30 0x3 0x3f 0x7a1 0x7a1
+138 P1 state, HP, lives, invulnerability, Y, partner Y 0xc0 0x24 0x3 0x0 0x6c1 0x6d7
+171 P1 state, HP, lives, invulnerability, Y, partner Y 0xe8 0x24 0x3 0x0 0x6fd 0x6a8
+314 P1 state, HP, lives, invulnerability, Y, partner Y 0xc0 0x18 0x3 0x0 0x6a8 0x6a8
+338 P1 state, HP, lives, invulnerability, Y, partner Y 0xe8 0x18 0x3 0x0 0x6f6 0x6a8
+524 P1 state, HP, lives, invulnerability, Y, partner Y 0xc0 0xc 0x3 0x0 0x6a8 0x6a8
+548 P1 state, HP, lives, invulnerability, Y, partner Y 0xe8 0xc 0x3 0x0 0x6f6 0x6a8
+698 P1 state, HP, lives, invulnerability, Y, partner Y 0xd8 0x0 0x3 0x0 0x6a8 0x6a8
+754 P1 state, HP, lives, invulnerability, Y, partner Y 0xd8 0x0 0x2 0x78 0x7d0 0x6a8
+813 P1 state, HP, lives, invulnerability, Y, partner Y 0xe8 0x30 0x2 0x78 0x6a8 0x6a8
+900 c0de 0001 0000 0001 0004 03b2 0164 0164 00f0 00f0
+PASS lightning damage, catch, knockout and wall respawn
+Map_LoROMMap

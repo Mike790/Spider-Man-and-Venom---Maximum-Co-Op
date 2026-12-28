@@ -1,0 +1,9 @@
+Hero 0 mask 1 delay 0 types ['0x806'] remaining ['0xdf3']
+Hero 0 mask 2 delay 0 types ['0x808'] remaining ['0xdf3']
+Hero 0 mask 3 delay 0 types ['0x806', '0x808'] remaining ['0xe67']
+Hero 0 mask 3 delay 12 types ['0x806', '0x808'] remaining ['0xe67']
+Hero 0 mask 3 delay -12 types ['0x806', '0x808'] remaining ['0xe67']
+PASS web replacement, pause and release
+KO 151 0xd7f
+PASS no floating web after KO and resume
+Map_LoROMMap

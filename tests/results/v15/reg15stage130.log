@@ -1,0 +1,13 @@
+HQ 0 0 return 649 advance 76 P2 input delta -40
+HQ 0 1 return 649 advance 84 P2 input delta 80
+Chase swing poses ['0x28', '0x2a', '0x2c', '0x2e', '0x30', '0x34', '0x36', '0x38', '0x3a', '0x3c'] Times Square duo 1413
+Hall recovery ['0x14a', '0x150', '0x18e']
+Camera 1 players [4, 4, 4, 4, 4, 4]
+Camera 2 players [4, 4, 4, 4, 4, 4]
+Assisted roof exit ['0x2', '0x4', '0x6']
+CPU 0x2 1199 attack presses 45 6 heading changes 9 24
+CPU 0x6 761 attack presses 19 8 heading changes 5 17
+CPU 0xa 1199 attack presses 68 6 heading changes 9 22
+CPU 0x1c 1199 attack presses 76 6 heading changes 17 10
+PASS 0
+Map_LoROMMap

@@ -1,0 +1,20 @@
+ROM 5bbc6879c65e376fd1b2567d2df70d1b989c70666ce47eddb8d1906baa6ec9ae
+start 0 0xffa7 updates 92 unchanged 8
+start 100 0xffa7 updates 94 unchanged 6
+start 200 0xc0a3b4 updates 99 unchanged 1
+start 300 0xffa7 updates 91 unchanged 9
+start 400 0xffa7 updates 91 unchanged 9
+start 500 0x829558 updates 100 unchanged 0
+start 600 0x82ad47 updates 78 unchanged 22
+start 700 0xffa7 updates 97 unchanged 3
+start 800 0xffa7 updates 96 unchanged 4
+start 900 0xffa7 updates 93 unchanged 7
+start 1000 0x82c0c3 updates 95 unchanged 5
+start 1100 0xffa7 updates 96 unchanged 4
+start 1200 0x82951c updates 100 unchanged 0
+start 1300 0xc0a459 updates 99 unchanged 1
+start 1400 0x829513 updates 100 unchanged 0
+start 1500 0x82ad48 updates 100 unchanged 0
+start 1600 0xffa7 updates 100 unchanged 0
+TOTAL 1621 79
+Map_LoROMMap

@@ -1,0 +1,19 @@
+load06 400 CPU 100 PAD 100 decision clocks/update 2346
+load06 500 CPU 92 PAD 92 decision clocks/update 2506
+load06 700 CPU 94 PAD 95 decision clocks/update 2396
+load06 800 CPU 97 PAD 98 decision clocks/update 2580
+TOTAL load06 400 383 385 2456
+load0a 100 CPU 100 PAD 100 decision clocks/update 2129
+load0a 200 CPU 100 PAD 100 decision clocks/update 2250
+load0a 300 CPU 100 PAD 100 decision clocks/update 2093
+load0a 400 CPU 100 PAD 100 decision clocks/update 2075
+load0a 500 CPU 100 PAD 100 decision clocks/update 2011
+TOTAL load0a 500 500 500 2112
+load08 1400 CPU 97 PAD 99 decision clocks/update 2343
+load08 1500 CPU 99 PAD 100 decision clocks/update 2417
+load08 1600 CPU 100 PAD 100 decision clocks/update 2489
+load08 1700 CPU 100 PAD 100 decision clocks/update 2463
+TOTAL load08 400 396 399 2429
+Loaded LoROM rom (NTSC)
+"MAXIMUM CARNAGE      "
+32K banks: 128, ramsize: 0

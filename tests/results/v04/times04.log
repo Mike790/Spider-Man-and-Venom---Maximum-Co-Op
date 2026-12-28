@@ -1,0 +1,24 @@
+stage, state, active 2 40 0
+simultaneous B to state 50 hex, calls 2 80 0
+n,updates,pose changes, polls 90 90 6 90 90 mean cycles,prewait %,NMI mean/max us 357366 26.6 501 1261 DMA,VRAM,objects avg/max [(986, 2900), (137, 2048), (27, 27)] range,time 0 0
+n,updates,pose changes, polls 300 300 76 300 300 mean cycles,prewait %,NMI mean/max us 357366 28.4 653 1261 DMA,VRAM,objects avg/max [(1359, 2888), (519, 2048), (29, 29)] range,time 0 0
+n,updates,pose changes, polls 300 300 74 300 300 mean cycles,prewait %,NMI mean/max us 357366 46.0 802 1261 DMA,VRAM,objects avg/max [(1682, 2872), (891, 2048), (44, 61)] range,time 0 0
+stage, state, active 2 40 0
+simultaneous B to state 50 hex, calls 2 80 0
+n,updates,pose changes, polls 90 90 6 90 90 mean cycles,prewait %,NMI mean/max us 357366 22.4 524 1275 DMA,VRAM,objects avg/max [(1009, 2900), (159, 2048), (27, 27)] range,time 0 0
+n,updates,pose changes, polls 300 300 76 300 300 mean cycles,prewait %,NMI mean/max us 357366 24.5 667 1275 DMA,VRAM,objects avg/max [(1359, 2888), (519, 2048), (29, 29)] range,time 0 0
+n,updates,pose changes, polls 300 300 76 300 300 mean cycles,prewait %,NMI mean/max us 357366 38.6 817 1275 DMA,VRAM,objects avg/max [(1677, 2872), (896, 2048), (44, 61)] range,time 0 0
+stage, state, active 2 40 1
+simultaneous B to state 50 hex, calls 2 80 80
+n,updates,pose changes, polls 90 90 7 90 90 mean cycles,prewait %,NMI mean/max us 357366 41.4 587 1275 DMA,VRAM,objects avg/max [(1073, 2808), (319, 2048), (50, 51)] range,time 0 0
+n,updates,pose changes, polls 300 300 76 300 300 mean cycles,prewait %,NMI mean/max us 357366 58.4 979 1500 DMA,VRAM,objects avg/max [(2001, 3092), (1297, 2432), (69, 91)] range,time 0 0
+n,updates,pose changes, polls 300 300 72 300 300 mean cycles,prewait %,NMI mean/max us 357366 57.0 953 1500 DMA,VRAM,objects avg/max [(1909, 3144), (1231, 2432), (74, 91)] range,time 0 0
+Loaded LoROM rom (NTSC)
+"MAXIMUM CARNAGE      "
+32K banks: 64, ramsize: 0
+Loaded LoROM rom (NTSC)
+"MAXIMUM CARNAGE      "
+32K banks: 128, ramsize: 0
+Loaded LoROM rom (NTSC)
+"MAXIMUM CARNAGE      "
+32K banks: 128, ramsize: 0

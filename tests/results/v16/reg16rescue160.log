@@ -1,0 +1,10 @@
+hit 2 155 1 True 3 0x80c6 22 18 0000 0d7f 0b3b 0d7f 0400 0d7f 0000
+after ffff ffff 0068 0140 4400
+hit 2 406 0 True 3 0x80c6 18 12 0d7f 0000 0b3b 0d7f 0400 0d7f 0d7f
+after ffff ffff 0140 0068 0400
+2 {(0, True), (1, True)}
+hit 28 508 1 False 15 0x804e 16 15 0000 10ab 10ab 0b3b 0400 10ab 10ab
+after ffff ffff 0068 00b8 0400
+28 {(1, False)}
+PASS cross-player hits 0
+Map_LoROMMap

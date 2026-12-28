@@ -1,0 +1,10 @@
+flags 1 scores (0, 270) badges e020 10e2
+flags 2 scores (90, 0) badges 1062 e020
+flags 3 scores (260, 80) badges 1062 10e2
+Park 0 0001 2529 2529 4e73 0000
+flags 1 scores (0, 80) badges e020 10e2
+flags 2 scores (290, 0) badges 1062 e020
+flags 3 scores (260, 60) badges 1062 10e2
+Park 1 0001 2529 2529 35ad 0000
+PASS independent CPU toggles, pause, solo and Park
+Map_LoROMMap

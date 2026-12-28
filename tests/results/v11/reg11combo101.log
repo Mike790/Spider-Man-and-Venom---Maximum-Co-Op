@@ -1,0 +1,10 @@
+1 0 0 [(3, 6), (15, 3), (33, 6), (43, 10)] 10 0
+0 1 0 [(3, 4), (15, 2), (25, 4), (49, 8)] 0 10
+1 1 0 [(3, 10), (15, 5), (25, 4), (33, 6), (43, 10)] 10 0
+1 1 4 [(3, 6), (7, 4), (15, 3), (19, 2), (29, 4), (33, 6), (43, 10)] 10 3
+Flash thresholds 20 21 OK
+Flash thresholds 24 20 OK
+Flash thresholds 21 24 OK
+Flash thresholds 24 21 OK
+PASS strikes, power, shadow and survivor 1
+Map_LoROMMap

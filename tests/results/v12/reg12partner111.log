@@ -1,0 +1,11 @@
+menu 1 pad 0 1 0 2
+menu 1 cpu 1 1 1 2
+menu 1 solo 0 0 0 2
+menu 1 original 0 0 0 0
+autonomous 0 (0, 80, 440, 296, 72)
+autonomous 66 (0, 80, 440, 296, 72)
+handoff 2 332 362
+handoff 1 288 318
+grip 0xf0 0xf0 0x6a8 0x6a8
+PASS CPU 1
+Map_LoROMMap
