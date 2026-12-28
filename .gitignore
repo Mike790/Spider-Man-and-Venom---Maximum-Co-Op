@@ -1,0 +1,17 @@
+build/
+tools/
+__pycache__/
+*.sfc
+*.smc
+*.state
+*.sym
+*.dll
+*.exe
+*.obj
+*.lib
+*.exp
+*.png
+tests/lake/
+tests/compile.cmd
+tests/cpu_trace.c
+tests/street-fixtures/
