@@ -73,10 +73,12 @@ for out in (2,1):
   run(1)
   if not w(0x1e24):break
  assert w(0x1e1c)==3-out
- assert w(0x17c) in (0xe020,0x1820)
+ assert w(0x17c) in (0xe088,0x1888)
  for j in range(240):
   run(1,lab(p,j+700) if out==2 else 0,lab(p,j+700) if out==1 else 0)
-  if j==22:shot('solo21'+str(out))
+  if j==22:
+   assert w(0x17c)==0x1888 and w(0x17e)==0x320a
+   shot('solo21'+str(out))
   assert not w(0x304) and all(w(k)==0xe020 for k in range(0x180,0x19c,4)),(j,fmt(0x304,0x17c,0x180,0x18c,0x194))
   assert not w(0x1f54) and not w(0x1f44) and not w(0x1f4e)
  assert w(0x9a8)==2*(h if out==2 else 1-h)

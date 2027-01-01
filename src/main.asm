@@ -311,7 +311,7 @@ Setup:
  lda $5C
  sta.l $7FF064
  jsr PartnerColors
- lda !Cpu
+ lda #$0001
  sta.l !Badge
  rtl
 
@@ -614,6 +614,10 @@ GroupFollow:
  ; Use signed screen coordinates, including negative X after a swing.
  ; On Climb track fast lateral movement before the pair reaches the edge.
  ldy $0A0E
+ cpy #$001A
+ bne +
+ jmp LabFollow
++
  cpy #$0004
  bne .plain
  cmp #$00D0
@@ -630,8 +634,14 @@ GroupFollow:
  lda #$FFFC
  bra .apply
 .plain
+ ; Signed coordinates. Keep the trailing hero inside either edge.
+ tay
  cmp #$00E0
  bpl .right
+ lda $29
+ cmp #$0020
+ bmi .left
+ tya
  clc
  adc $29
  cmp #$0110
@@ -643,13 +653,10 @@ GroupFollow:
  lda $29
  cmp #$0020
  bmi .stop
- lda $0B60
- cmp #$0038
- bne .walkRight
- cmp !P2+$25
- bne .walkRight
+ ; Match the signed stride, including running jumps. The action
+ ; codes for left and right strides differ ($30 and $38).
  lda #$0004
- cmp $0B47
+ cmp !P1+12
  bne .walkRight
  cmp !P2+12
  beq .apply
@@ -657,13 +664,10 @@ GroupFollow:
  lda #$0002
  bra .apply
 .left
- lda $0B60
- cmp #$0038
- bne .walkLeft
- cmp !P2+$25
- bne .walkLeft
+ cpy #$00E0
+ bpl .stop
  lda #$FFFC
- cmp $0B47
+ cmp !P1+12
  bne .walkLeft
  cmp !P2+12
  beq .apply
@@ -720,7 +724,7 @@ ScriptGate:
  lda !Active
  beq .done
  sta $1F3A
- stz !Active
+ jsl ParkHUD
  rts
 .release
  lda $1F3A
@@ -728,7 +732,7 @@ ScriptGate:
  sta !Active
  stz $1F3A
  jsr PartnerColors
- lda !Cpu
+ lda #$0001
  sta.l !Badge
  lda #$0004
  tsb $9E
@@ -894,6 +898,7 @@ incsrc "hud.asm"
 incsrc "assist.asm"
 incsrc "roof.asm"
 incsrc "finale.asm"
+incsrc "pickups.asm"
 ; Venom has an unused Chase entry. Initialize the same wall grip as
 ; Spider-Man and let the actor's own animation tables drive the swing.
 org $84C375

@@ -1,3 +1,35 @@
+## Build 0.26 identity
+
+Apply the 281,789-byte v0.26 BPS to the clean unheadered US release (CRC32 7EF2BB0C). The 4,194,304-byte SFC has CRC32 3853D5B5 and SHA-256 88028864e3df36b35eeb253c946faec54cddecfd764e817ad283cbb6eeb84da5. Patch SHA-256 269c8e4a8ef454db9e4daf226785debef935e0afc7519e6ee59d317e5cc904f6. Use a cold boot because sprite layouts and generated code have changed.
+
+---
+
+## Build 0.25 identity
+
+Apply the 265,575-byte v0.25 BPS to the clean unheadered US release (CRC32 7EF2BB0C). The 4,194,304-byte SFC has CRC32 09C86C4D and SHA-256 7dfebfae60d9f6c2f93fb18cca9038705c3fcc2f0ffeb069ee6c5d652d31aa05. Patch SHA-256 fc929fdf1dee5f32a14a0f45311924bc9403c9d96292100f8b840b842b2bdee2.
+
+The build derives combat tiles and optimized draw routines from the supplied image. Start from power-on. Old save states can contain incompatible sprite sheets and return addresses.
+
+---
+
+## Build 0.24 identity
+
+Apply the 346,228-byte v0.24 BPS to the clean unheadered US release (CRC32 7EF2BB0C). The 4,194,304-byte SFC has CRC32 551D26B9 and SHA-256 b25cc9bf82261f075c154c2e93ba0e89d433ed3b363ceb79d9f20be6974e8797. Patch SHA-256 fee43d05379395b7cb41067221f975b46ab5796d7b04fa44599f02722fbf4782.
+
+---
+
+## Build 0.23 identity
+
+Apply the 345,921-byte v0.23 BPS to the clean unheadered US release (CRC32 7EF2BB0C). The 4,194,304-byte SFC has CRC32 30F50AA3 and SHA-256 708852101ae7a65e7da3dbe151d3027744d4016595092db97cc4ecb292003c80. Patch SHA-256 d9f9a79c1b437f0b998b875d0a9bbbe87bb0308f1351131489b7ad698f699cb9.
+
+---
+
+## Build 0.22 identity
+
+Apply the 345,839-byte v0.22 BPS to the clean unheadered US release (CRC32 7EF2BB0C). The 4,194,304-byte SFC has CRC32 65FC6A55 and SHA-256 131a23f3e111d306657ff28ba02f64efa2e58c3f06a41aa501afaad8d1727d0a. Patch SHA-256 e5cb63284cd2c7e629b5db638509b339533c93ce02773f83b32541e2f7678d56.
+
+---
+
 ## Build 0.21 identity
 
 Apply the 345,711-byte v0.21 BPS to the clean unheadered US release. The 4,194,304-byte SFC has CRC32 E0F73B11 and SHA-256 0e74d590e105a31a9bb825bd98676da4e33c5bbc2a44ab50e4866f99424daed7. Patch SHA-256 cdf13557fd4e0a79e98fd7c1a40750c04f826c40c14c701cf7445aab71fe7c30.

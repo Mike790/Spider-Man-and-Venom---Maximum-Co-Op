@@ -59,6 +59,16 @@ SlowDraw:
  lda $1A,x
  jml $82C12C
 
+; $64 holds the size mask offset for the visible large prefix.
+; Small pieces only advance the total count.
+MixedDone:
+ lda $64
+ sta $66
+ txa
+ sec
+ sbc $70
+ lsr #2
+ bra FinishDraw
 StripDone:
  txa
  sec

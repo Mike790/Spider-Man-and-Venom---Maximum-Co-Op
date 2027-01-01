@@ -425,7 +425,7 @@ TogglePads:
  lda !Cpu
  eor #$0002
  sta !Cpu
- sta.l !Badge
+ ; CPU letters stay resident alongside the rounded bar ends.
  jsl ResetLead
 .second
  lda #$2000
@@ -439,7 +439,6 @@ TogglePads:
  lda !Cpu
  eor #$0001
  sta !Cpu
- sta.l !Badge
  lda #$0000
  sta.l !Target
  sta.l !CpuPad
@@ -480,6 +479,48 @@ org $81A8D2
  nop
 org $81A88A
  jml PauseWait
+org $81A995
+ jml PausePose
+ nop
+PauseNative:
+org $81A9B2
+PauseReturn:
+org $C0F800
+PausePose:
+ lda !Active
+ bne .duo
+ lda #$0058
+ sta $62
+ jml PauseNative
+.duo
+ ; Reserve already starts the paused world at slot 40. Draw only
+ ; the five big letters. The eight trailing native objects point
+ ; into the co-op HUD and P2 attack tiles.
+ lda $68
+ sec
+ sbc #$0010
+ and #$00FF
+ xba
+ ora #$005C
+ ldx #$33E0
+!n = 0
+while !n < 5
+ sta.w $019C+(!n*4)
+ stx.w $019E+(!n*4)
+ clc
+ adc #$0010
+ inx
+ inx
+!n #= !n+1
+endwhile
+ lda #$02AA
+ sta $0306
+ lda #$00B4
+ sta $70
+ lda #$002D
+ sta $72
+ jml PauseReturn
+assert pc() < $C0F900
 org $C0EB00
 BeginPause:
  lda #$0001

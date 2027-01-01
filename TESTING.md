@@ -1,3 +1,57 @@
+# Validation · version 0.26
+
+Run the scripts below from tests with CORE and ROM pointing at the libretro DLL and built game. The LakeSnes tests instead run from the local probe directory.
+
+- camera26.py CORE ROM passed on Snes9x and Mesen-S for solo and two manual pads with either lead. Double taps produced 32 pixels in eight settled updates on New York Street and 112 pixels left in 28 updates on The Deep and Fantastic 4 Lab. The Deep failed on v0.25 at two pixels per update.
+- arena26.py CORE ROM passed on Snes9x with 2,918 completed compact HUD lists and 9,790 settled panel checks. It also pauses and toggles both ports on a temporary branch. The old build kept a 75-tick timer for a released record at $0D7F. Only OAM lists marked ready for upload are checked.
+- alley25.py CORE ROM reached the exit on Snes9x and Mesen-S. Both recorded 684 displays with four bosses and 352 settled heart displays. The replay boosts hero HP and weakens earlier waves. Snes9x also passed --busy, which seeds any missing cache flags and the four owners.
+- Snes9x passed both lead orders for level17.py with --hud (29 entries, including six assisted exits), survivor21.py, climb24.py and hq17.py with assist 2. It passed pause21.py, meters23.py and lab22.py 0 1 0 --direct --near-ko. Mesen-S also passed Venom-first Climb.
+- draw26.py ROM ran 532 LakeSnes OAM comparisons covering both facings, clipping and nearly full lists. The old left-edge draw placed pose $21E one pixel high at X = -15. This test calls the assembled code in a temporary copy. The normal build verifies that repacking preserves the visible pixels.
+
+These are targeted emulator results. No full campaign or physical hardware run was performed for this version.
+
+---
+
+# Validation · version 0.25
+
+Run python tests/alley25.py CORE ROM --shots from a writable directory. This selects Alleyway with Venom and CPU Spider-Man, replenishes player HP in the last encounter and weakens the early boss waves to reach the drops and four-boss phase. It leaves the last wave's HP and scripted assists alone. Snes9x and Mesen-S both recorded 357 settled heart displays, 663 displays with four large enemies and exit flag $4000. On Snes9x, the old build failed the same tile check at $8044. The new build also passed the live VRAM comparison. Mesen-S did not expose VRAM.
+
+On Snes9x add --busy to branch from the display before the drop and temporarily assign all four tile pairs to surviving records. The test checks the owners and cache, confirms the attempted spawn failed cleanly and checks continued updates before restoring normal play.
+
+Snes9x also passed smoke.py for solo Venom and two-player Spider-Man, climb24.py with either lead, pause21.py and meters23.py. The latter covered 12,231 enemy meter entries. Verified the assembled ROM's 18 repacked pose IDs against the source. The BPS reapplied byte for byte. No full campaign or console test.
+
+---
+
+# Validation · version 0.24
+
+Run `python tests/climb24.py CORE ROM VENOM_FIRST --shots`. Both hero orders passed on Snes9x and Mesen-S. The controller replay reaches all three swing records, pauses, switches P2 control twice and resumes. The Snes9x check also compares the live badge and bar tiles against ROM. A separate Venom-first replay switched both players to CPU after swinging and reproduced the old corruption on v0.23 only.
+
+On Snes9x, level17.py CORE ROM CASE --hud passed cases 1 and 3. Each checks all 29 menu entries and samples 40 settled HUD updates in each of 28 co-op openings. Chase has a solo opening. The six bonus exits in each case use forced clear flags. survivor21.py and hq17.py passed with both leads, using assist index 2 for HQ. The survivor test seeds four assists and checks the digit after each port runs out of lives.
+
+Also passed pause21.py, meters23.py and lab22.py 0 1 0 --direct --near-ko. The 2,600-display perf21.py sample matched v0.23 with 2,589 updates, 172 overflow displays and 13 full lists. This is a targeted emulator test, without a full campaign, a physical hardware test or exhaustive effect saturation coverage.
+
+---
+
+# Validation · version 0.23
+
+Run `python tests/lab22.py CORE ROM VENOM_FIRST CPU ALL_STAGES`. All eight combinations passed on Snes9x. Both bars changed from green to red and the reserved HUD slots were hidden during the gun scene. The pair reached Rooftop 2 in every run. Cases 100 and 011 also passed on Mesen-S. For case 010, add `--direct` to approach Muzzoid without the secret room. This passed on both cores with controller inputs alone.
+
+For a closer KO on Snes9x, use `0 1 0 --direct --near-ko --shot`. This seeds only Venom's HP and remaining lives on display 3500. Venom had zero HP at 3610, was back at 3705 and Muzzoid reached zero at 3712. The old build left visible objects in slots 32, 38 and 39. The new build kept them hidden through the dialogue. The test checks progress to Rooftop 2.
+
+Snes9x meters23.py CORE ROM compared the live cap tiles with single player across CPU switches and verified 12,231 generated enemy bar entries. Both hero orders passed survivor21.py and hq17.py with assist index 2. pause21.py passed. Across 2,600 matched LakeSnes displays, perf21.py measured the same 2,589 updates, 172 tile-overflow displays and 13 full sprite lists as v0.22. These are targeted tests, without a full campaign or physical-console run.
+
+---
+
+# Validation · version 0.22
+
+Run `python tests/lab22.py CORE ROM VENOM_FIRST CPU ALL_STAGES` with 0 or 1 for each option. The driver starts at Fantastic 4 Lab from level select with limited lives. It uses controller inputs throughout, including the Venom running jump, bonus fight and robot encounter. It checks the camera, natural room entry, both heroes' return coordinates and identities, the CPU setting and onward travel to Rooftop 2. Add `--shot` for the return frame.
+
+All eight combinations on Snes9x and 110, 100, 011 and 001 on Mesen-S passed. The three digits follow the argument order above. In the manual Venom-first tests, Spider-Man takes point after returning. During development the earlier driving pattern exhausted Venom's lives in the robot fight and continued with Spider-Man alone. The return itself worked in both cases.
+
+level17.py cases 1 and 3 passed all 29 level starts and the six assisted bonus exits on Snes9x. Those tests use memory writes to force the clear. The Lab test does not. This version has not had a full campaign replay.
+
+---
+
 # Validation · version 0.21
 
 See tests/results/v21. Run Snes9x scripts with the core DLL and SFC first, then the arguments below.

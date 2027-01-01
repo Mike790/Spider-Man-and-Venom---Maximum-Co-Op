@@ -261,6 +261,31 @@ Reserve:
  stz $0304
  lda.l !Paused
  bne .full
+ ; In the last Alleyway arena the two assist slots often sit
+ ; empty. Freeze the choice before the first world sprite.
+ lda $0A0E
+ cmp #$0008
+ bne .normal
+ lda $1C56
+ cmp #$0073
+ bne .normal
+ lda $0B0E
+ bpl .normal
+ lda.l $7FAC54
+ cmp #$E000
+ bcc .normal
+ lda !Cpu
+ ora #$8000
+ sta.l !HudPads
+ ldy #$0022
+ cmp #$8000
+ beq .pack
+ iny #2
+ cmp #$8003
+ bne .pack
+ iny #2
+ bra .pack
+.normal
  lda !Cpu
  sta.l !HudPads
  cmp #$0003
@@ -288,4 +313,88 @@ Status:
  beq .solo
  jml DuoHUD
 .solo
+ lda $1F3A
+ beq .native
+ lda $0A0E
+ cmp #$001A
+ bne .native
+ ; $82:D6C3 can unhide the assist count after the Lab handoff.
+ ; Leave the dialogue and scripted actors to the normal world pass.
+ lda #$E020
+ sta $017C
+ rtl
+.native
  jml $85D1CA
+
+; The Lab's corridor uses $30 for a four-pixel stride. A running
+; jump also keeps that speed through several different actions.
+; Use the pair's midpoint and retain the original eight-sample filter.
+; A = rightmost screen X, $29 = leftmost, both signed.
+assert pc() < $C0A500
+org $C0A500
+LabFollow:
+ tay
+ clc
+ adc $29
+ cmp #$00F0
+ bmi .left
+ cmp #$0110
+ bmi .hold
+ ldy $29
+ cpy #$0020
+ bmi .hold
+ cmp #$0120
+ bmi .rightSlow
+ cpy #$0048
+ bmi .rightSlow
+ lda #$0004
+ bra .apply
+.rightSlow
+ lda #$0002
+ bra .apply
+.left
+ cpy #$00E0
+ bpl .hold
+ cmp #$00E0
+ bpl .leftSlow
+ cpy #$00B8
+ bpl .leftSlow
+ lda #$FFFC
+ bra .apply
+.leftSlow
+ lda #$FFFE
+ bra .apply
+.hold
+ lda #$0000
+.apply
+ sta $1A24
+ stz $29
+ jml $829B18
+assert pc() < $C0A580
+
+; The native secret exit restores the host coordinates AFTER Setup
+; duplicated the normal level spawn. Follow the checkpoint write, not
+; the level number alone. Automatic and menu bonus exits bypass it.
+org $82F32B
+ jsl LabReturn
+ nop #2
+org $C0A580
+LabReturn:
+ lda !Active
+ beq .native
+ lda $0A0E
+ cmp #$001A
+ bne .native
+ lda !P1+6
+ clc
+ adc #$0028
+ sta !P2+6
+ lda !P1+10
+ sta !P2+10
+ lda $0A9E
+ sta !P2+8
+.native
+ lda $0A9E
+ sta !P1+8
+ rtl
+assert pc() < $C0A800

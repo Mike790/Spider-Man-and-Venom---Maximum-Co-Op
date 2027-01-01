@@ -85,7 +85,7 @@ endwhile
  rts
 assert pc() < $C0F700
 ; The native impact allocator reads $1BC8..$1BE7 in 32-byte columns.
-; Mark the last four occupied at setup and again on a mid-stage reset.
+; Mark the last six occupied at setup and again on a mid-stage reset.
 ; No extra work in the allocation or rendering loops.
 org $81AC56
  jml ResetImpacts
@@ -97,7 +97,7 @@ ResetImpacts:
  lda !Active
  beq .clear
  jsl ReserveWeb
- ldx #$0016
+ ldx #$0012
 .clear
  stz $1BC8,x
  dex
@@ -106,6 +106,8 @@ ResetImpacts:
  jml $81AC60
 ReserveWeb:
  lda #$8000
+ sta $1BDC
+ sta $1BDE
  sta $1BE0
  sta $1BE2
  sta $1BE4

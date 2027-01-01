@@ -1,3 +1,41 @@
+# Version 0.26 · Alleyway
+
+Matched 1,200 NTSC displays using the v0.25 test's 12 local snapshots and recorded controller inputs. The stress test holds the assist timer and restores low HP to keep four bosses fighting both heroes.
+
+| Metric | v0.25 | v0.26 |
+|---|---:|---:|
+| Displays without a gameplay update | 14 | 8 |
+| Displays with all 128 sprite entries used | 140 | 84 |
+| Displays with any tile overflow | 595 | 558 |
+| Rows over the 34-slice limit | 7,599 | 6,519 |
+| Excess 8-pixel slices estimated from OAM | 24,400 | 20,604 |
+
+The game can still exceed hardware limits, particularly with several overlapping attacks. A full list measures pressure on the sprite table. It does not mean every sprite on that display flickered. The existing 2,600-display rooftop, church and dumpster sample recorded 2,593 updates, 163 overflow displays and 11 full lists.
+
+Use the same local recordings for both ROMs. Run python tests/alley25bench.py ROM al25/l24f from the probe directory. Omit --record to preserve the original inputs.
+
+---
+
+# Version 0.25 · four Alleyway bosses
+
+LakeSnes replayed 12 local v0.24 snapshots for 100 NTSC displays each with identical recorded P1 inputs and P2 CPU. These samples prolong the encounter by holding the assist timer and replenishing low HP. All four bosses remained active. The comparison measures rendering load under sustained combat. Use fresh boots for visual checks because saved VRAM can still contain the old layout.
+
+| Metric | v0.24 | v0.25 |
+|---|---:|---:|
+| Displays without a gameplay clock advance | 28 | 14 |
+| Displays with all 128 sprite entries used | 350 | 140 |
+| Displays with a scanline tile overflow | 606 | 595 |
+| Visible rows requesting more than 34 tile slices | 9,073 | 7,599 |
+| Estimated tile slices beyond the limit | 33,181 | 24,400 |
+
+The last two counts come from the emulator's sprite memory, accounting for horizontal clipping. These count requests including transparent pixels. They cannot measure how many missing pixels a player sees. The hardware limit still causes flicker when fighters overlap.
+
+From the local probe directory run python tests/alley25bench.py OLD_ROM al25/l24f --record and then python tests/alley25bench.py NEW_ROM al25/l24f with the same state prefix. Local emulator states and input tapes are excluded from the archive.
+
+The existing perf21.py rooftop, church and dumpster sample recorded 2,592 updates, 168 overflow displays and 11 full lists in 2,600 displays. The v0.24 counts were 2,589, 172 and 13.
+
+---
+
 # Version 0.21 · matched NTSC samples
 
 LakeSnes perf21.py replays 13 local snapshots for 100 displays each, first with two input tapes and then with the P1 tape and P2 CPU. Both builds used the same snapshots and inputs. The figures count gameplay clock advances. Timings can change later combat.

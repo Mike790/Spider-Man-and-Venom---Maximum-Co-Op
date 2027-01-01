@@ -1,3 +1,53 @@
+# Maximum Co-Op v0.26
+
+The Deep uses action $30 on a left sprint. The old $38 check limited the camera to two pixels per update for two runners moving left at four. GroupFollow checks signed horizontal strides instead. It retains the midpoint filter and protects the trailing player on both sides. The Lab and Climb retain their own follow logic.
+
+Alleyway now reuses the two hidden assist slots in the last arena. Mixed 8x8 and 16x16 pieces reduce wasted scanline fetches on 14 poses. The especially expensive 33-piece Venom attack has a bounded draw path for both horizontal orientations. Clipped strips take vertical position directly from $68, fixing a one-pixel offset when X crosses zero. An enemy whose slot has gone inactive loses the HUD target timer immediately.
+
+Next investigate remaining scanline overflow with all six fighters at the same depth. Compare the 12 matched snapshots with a fresh cold boot in both hero orders. Check a mixed-speed player pair and CPU navigation on leftward routes. TESTING.md and PERFORMANCE.md describe the test coverage and limitations.
+
+---
+
+# Maximum Co-Op v0.25
+
+Reproduced the Alleyway heart reading enemy letters on v0.24. A fifth distinct pickup after four cached graphics fell through to the error handler and used tile $8044. The cache now checks live owners on a full miss. The same test reached the level exit with a valid $0048 heart on Snes9x and Mesen-S.
+
+Repacked 18 combat pose IDs including aliases. The builder checks composited pixels against the source, keeps the existing actor bounds and regenerates the draw plans. The fast path writes coordinates and tile attributes in separate passes using adjacent deltas. Clipped large fighters also have generated edge routines. No changes to enemy spawns, health, hitboxes or AI.
+
+Next investigate the residual scanline pressure when both heroes are down or six fighters stack vertically in the same band. See PERFORMANCE.md for the four-boss stress test. Compare fresh runs as well as short state replays because game timing changes the fight. Test two human pads and both lead orders on hardware.
+
+---
+
+# Maximum Co-Op v0.24
+
+Reproduced the Climb report in v0.23 by swinging both heroes, releasing and switching P1 to CPU. The swing uploader at $82:AC30 overwrote the CPU and cap tiles every update and left stale web pieces after release. Both HUD rows now live between the ten pause columns and P2's web. The original third chain also overlapped the first half of P2's enemy panel. A quick B release followed by left + A while two lines retract reaches that slot.
+
+The pause pose referenced eight small tiles beyond the letters. PausePose draws just the five letter sprites in duo. The survivor handoff left the assist digit at X $20 under the portrait. Restore the X coordinate and attributes before the engine updates just Y and the digit.
+
+Next check the rare overlap of three chains and the $0802 attachment in a crowded fight, plus effects requesting twelve columns. Reserving the two new HUD columns leaves ten for transient art. No gameplay actors were removed. See TESTING.md for replay commands.
+
+---
+
+# Maximum Co-Op v0.23
+
+Reproduced floating Spider-Man tiles and two digits in the Fantastic 4 Lab gun scene with CPU Venom. The native HUD refreshes 32 of the 40 reserved slots. A single CPU leaves slots 38 and 39 for world graphics. The native assist count also rewrites slot 32 at $82:D6C3, even after the handoff. ParkHUD now retires the eight trailing objects and pending panels on script entry. In the parked Lab scene it also hides the front 32 and Status keeps slot 32 hidden. Scripted actors and dialogue still use their own slots.
+
+The original comparison at $85:C536 uses the enemy type's own threshold, inclusive. Green uses palette index 9. Extend the lookup through 80 for Carnage, retain separate rows for two-line names and cap the red span at 48. The CPU label upload now includes copies of both original cap tiles and runs regardless of the CPU mask. The six player segments keep the same flash masks and sprite budget.
+
+See TESTING.md for the near-KO case. In the stress replay, CPU Venom respawned seven displays before Muzzoid reached zero. The issue also reproduced with controller input alone. The precise source of the final point of damage was not verified. If a similar artifact appears elsewhere, inspect slots 32 through 39 and the native assist count before changing the actor allocator.
+
+---
+
+# Maximum Co-Op v0.22
+
+Fantastic 4 Lab ($1A) uses action $30 with a four-pixel stride. GroupFollow previously required both players to be in $38 for that speed. On v0.21 the successful Venom jump could finish 64 pixels left of the viewport. LabFollow now uses midpoint error and clearance at the trailing edge to allow up to four pixels per update while moving or airborne. The native trigger at $85:CB02 is unchanged.
+
+The native room $36 exit restores P1 after Setup, leaving the partner at X $0970. On the returning Lab checkpoint path, LabReturn now places P2 at the same Y and depth, 40 pixels to the right. No actor or inventory is copied over the returning partner. Direct bonus starts and inserted rooms have a separate routing path.
+
+See tests/lab22.py and tests/results/v22. The next useful checks are other native secret exits and a death inside the Lab bonus. Avoid applying the Lab offset blindly to other maps, especially vertical ones.
+
+---
+
 # Maximum Co-Op v0.21
 
 P1 Select switches P2 while paused. P1 L + R + Y together during pause returns to setup. The pause animation now keeps both scores and CPU labels visible. Active gameplay controls are unchanged.

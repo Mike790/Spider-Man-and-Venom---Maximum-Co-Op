@@ -3,9 +3,10 @@ import argparse, hashlib, shutil, subprocess, tempfile, urllib.request, zipfile,
 from pathlib import Path
 from src.menu import compile_menu
 from src.optimize import optimize
+from src.repack import repack
 
 ROOT = Path(__file__).resolve().parent
-NAME = "Spider-Man and Venom - Maximum Co-Op v0.21"
+NAME = "Spider-Man and Venom - Maximum Co-Op v0.26"
 BASE = "964d21996e385e032b5d18baf716692ba1db780245cd71956c212045c1b8eb9a"
 TOOLS = {
     "asar": ("https://github.com/RPGHacker/asar/releases/download/v1.91/asar191.zip",
@@ -63,9 +64,10 @@ def build():
         d=Path(temp)
         for path in (ROOT/"src").glob("*.asm"):shutil.copy(path,d)
         compile_menu(base,d)
-        optimize(base,d)
+        packed=repack(base)
+        optimize(packed,d)
         (d/"base.sfc").write_bytes(base)
-        (d/"game.sfc").write_bytes(base+bytes(2097152))
+        (d/"game.sfc").write_bytes(packed+bytes(2097152))
         def run(*argv):subprocess.run(argv,cwd=d,check=True)
         run(asar,"--no-title-check","--symbols=wla","main.asm","game.sfc")
         game=(d/"game.sfc").read_bytes()

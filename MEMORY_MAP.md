@@ -1,3 +1,33 @@
+## v0.26
+
+Bit 15 of HudPads at $7F:F0DC records the compact layout selected for the final Alleyway arena when the assist icon and count are hidden. Panels occupy OAM slots 28–33. CPU badges use two slots each starting at 34. Pause still reserves 40 slots and normal gameplay reverts to the standard layout whenever the assist icon is in use.
+
+The clipped $158 attack saves the visible large-prefix mask in scratch word $64 after the Y check. MixedDone uses this mask with the combined large and small count. No persistent memory or new sprite graphics regions are required.
+
+---
+
+## v0.25
+
+$82:A16A redirects the full pickup-cache miss to $C0:FA00. Four key and flag pairs occupy $1A8E through $1A9D. A live object with $3F equal to $46, $48, $4A or $4C protects the corresponding pair. The replacement resumes at $82:A170. When every slot is occupied the new record is released and the caller gets the existing busy response at $85:D325. No new WRAM or VRAM allocation.
+
+The build rewrites selected pose descriptors and their own 4bpp tiles in place. $21E/$220 and $244/$246 use different tile indices for animated regions within shared sheets. $232 and $234 share a descriptor. DrawPlans and the native fallback read the same layouts.
+
+---
+
+## v0.24
+
+The co-op HUD now reserves $1BDC and $1BDE alongside the P2 web reservations. In VRAM the top row is at word $1EA0 and the bottom at $1FA0. The pause overlay uses slots 40 through 44 and the ten columns to the left. The stock pause layout still applies in solo.
+
+The first and second line graphics use $22/$32 and $24/$34. LineTiles at $C0:F900 picks the third line's pair for both OAM and DMA. $4E/$5E follows the four pickup pairs. When $09AE is occupied, favor idle lines or a free pair from the impact buffer. The third line no longer writes into $26/$36 in co-op. No new WRAM is reserved.
+
+---
+
+## v0.22
+
+LabFollow at $C0:A500 uses the sorted screen coordinates from GroupFollow. It writes the requested speed at $1A24 and rejoins the stock history filter at $82:9B18. LabReturn at $C0:A580 replaces the six-byte Y restore at $82:F32B, after the engine restores P1 X from $0A9C. It takes Y from $0A9E and depth from P1. No new RAM is reserved.
+
+---
+
 ## v0.21
 
 $7FF0DA tracks the pause loop. Zero means normal, one means paused and $FFFF requests reset on the main thread. $7FF0DC snapshots the CPU mask per drawing pass. Co-op reserves 36 HUD sprites plus two per active CPU, with all 40 available in pause. One CPU label begins at $018C for either hero. Two labels use $018C and $0194. $1F58 belongs to the native sound driver.
@@ -17,7 +47,7 @@ $7FF0DA tracks the pause loop. Zero means normal, one means paused and $FFFF req
 - $1E1E is the menu cursor. In gameplay bit 0 enables P2 AI and bit 1 enables P1 AI. Both are clear on launch. $C0E200 samples rising Select edges on physical pads after validation. $7FF0D0 retains raw JOY1 independently of generated inputs. Start remains available to pause.
 - $7FF0C0 through $7FF0CF mirror the AI state layout starting at $7FF0A8. Offset +10 is unused for P1 and remains the HQ run-in countdown in the P2 block. $C0E300 and $EFD600 run the same assembly macro for the two ports. Assign supplies both distances. During the scan P1 resides in the second slot.
 - $7FF0D2 and $7FF0D4 are pending P1 and P2 grab interruptions. $C0E900 schedules by actor slot. ResolveBreak rechecks ownership in the correct player update.
-- $7FF0D6 queues one HUD upload. OBJ tiles $22 and $23 carry the CPU label from $EF:D240. The last four objects of the 40-slot HUD reservation are at $018C through $019B. The level row maps now begin at $C3:D000.
+- $7FF0D6 queues one HUD upload. As of v0.24, OBJ tiles $1EA and $1EB carry the CPU label from $EF:D240. Tiles $1FA and $1FB carry the full and empty right edges from $EF:D280. The 128-byte transfer runs at duo setup and script reentry, independent of the CPU mask. The last four objects of the 40-slot HUD reservation are at $018C through $019B. The level row maps now begin at $C3:D000.
 
 ---
 

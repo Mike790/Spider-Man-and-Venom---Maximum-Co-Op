@@ -56,9 +56,11 @@ def image(name):
     im=Image.frombytes('RGB',(w,h),b,'raw',mode,pitch)
     im.save(name+'.png')
 folder=str(Path.cwd()).encode()
-for kind,fn in zip(('environment','video_refresh','audio_sample','audio_sample_batch','input_poll','input_state'),(env,video,audio,batch,poll,state)):
-    getattr(core,'retro_set_'+kind)(fn)
+core.retro_set_environment(env)
+# Mesen-S creates its video and input callback targets during init.
 core.retro_init()
+for kind,fn in zip(('video_refresh','audio_sample','audio_sample_batch','input_poll','input_state'),(video,audio,batch,poll,state)):
+    getattr(core,'retro_set_'+kind)(fn)
 data=rom.read_bytes()
 info=Info(str(rom).encode(),c.cast(c.c_char_p(data),P),len(data),None)
 core.retro_load_game.restype=B

@@ -122,15 +122,42 @@ endwhile
  lda.w <hp>
  and.l <flash>
  ldx #$3202
-!d = 0
-while !d < 6
- cmp.w #(!d*8)+1
- bcs +
- ldx #$3212
-+
- stx.w <o>+34+(!d*4)
-!d #= !d+1
-endwhile
+ ; Keep the six existing sprites. Stop comparing at the first
+ ; empty segment and use the stock right edge in the last slot.
+ ldy #$3212
+ cmp #$0001
+ bcc ?empty0
+ stx.w <o>+34
+ cmp #$0009
+ bcc ?empty1
+ stx.w <o>+38
+ cmp #$0011
+ bcc ?empty2
+ stx.w <o>+42
+ cmp #$0019
+ bcc ?empty3
+ stx.w <o>+46
+ cmp #$0021
+ bcc ?empty4
+ stx.w <o>+50
+ cmp #$0029
+ bcc ?empty5
+ lda #$33FA
+ bra ?cap
+?empty0:
+ sty.w <o>+34
+?empty1:
+ sty.w <o>+38
+?empty2:
+ sty.w <o>+42
+?empty3:
+ sty.w <o>+46
+?empty4:
+ sty.w <o>+50
+?empty5:
+ lda #$33FB
+?cap:
+ sta.w <o>+54
 endmacro
 
 macro target(base,o,x,face,name,job,flag)
@@ -143,7 +170,9 @@ macro target(base,o,x,face,name,job,flag)
  lda $00,x
  lsr
  bcs +
- brl ?hide
+ ; Once a record is free, a later spawn of the same type at this
+ ; address must not inherit the previous enemy's hit timer.
+ brl ?expire
 +
  lda $04,x
  and #$81FF
@@ -169,9 +198,9 @@ macro target(base,o,x,face,name,job,flag)
  cmp.w <base>+6
  beq ?show
  sta.w <base>+6
- cmp #$0041
+ cmp #$0051
  bcc +
- lda #$0040
+ lda #$0050
 +
  asl
  tay
@@ -238,7 +267,7 @@ macro badge(o,x,bit)
  sta.w <o>
  lda.w #$1008+<x>
  sta.w <o>+4
- lda #$3222
+ lda #$33EA
  sta.w <o>+2
  inc
  sta.w <o>+6
@@ -255,12 +284,16 @@ DuoHUD:
  lda #$2000
  sta $02FE
  stz $0300
+ %hero($00FC,$20,$3000,$7E0990,$7E0978,$0B7C,$7E19F3)
+ %hero($0134,$A0,$3404,$7FF03E,$7FF026,$1E81,$7FF0A6)
+ lda.l !HudPads
+ bpl +
+ jmp ArenaHUD
++
  lda #$A200
  sta $0302
  lda #$00AA
  tsb $0304
- %hero($00FC,$20,$3000,$7E0990,$7E0978,$0B7C,$7E19F3)
- %hero($0134,$A0,$3404,$7FF03E,$7FF026,$1E81,$7FF0A6)
  lda.l $7FAC54
  sta $016C
  lda.l $7FAC56
@@ -298,7 +331,7 @@ DuoHUD:
 +
  stx $018C
  sty $0190
- lda #$3222
+ lda #$33EA
  sta $018E
  inc
  sta $0192
@@ -307,6 +340,40 @@ DuoHUD:
 DrawBadges:
  %badge($018C,$62,$0002)
  %badge($0194,$E2,$0001)
+ rtl
+
+; With no assist icon or count, move the six large panel pieces
+; forward by two entries. The first world sprite can be slot 34.
+ArenaHUD:
+ lda #$AA00
+ sta $0302
+ lda #$000A
+ tsb $0304
+ %target($1F40,$016C,$20,$40,$42,$7FF080,$0001)
+ %target($1F4A,$0178,$A0,$20,$26,$7FF086,$0002)
+ lda.l !HudPads
+ and #$0003
+ beq .done
+ cmp #$0003
+ beq .both
+ ldx #$10E2
+ ldy #$10EA
+ cmp #$0001
+ beq +
+ ldx #$1062
+ ldy #$106A
++
+ stx $0184
+ sty $0188
+ lda #$33EA
+ sta $0186
+ inc
+ sta $018A
+.done
+ rtl
+.both
+ %badge($0184,$62,$0002)
+ %badge($018C,$E2,$0001)
  rtl
 
 ; Consume at most one 384-byte transaction per free VBlank.
@@ -420,7 +487,8 @@ HudDMA:
  ; four stock item cache slots at $0460..$04DF and $0560..$05DF.
  %panel($7FF086,$0200,$0260)
 .badge
- ; $22/23 sit between P2 enemy portrait $20/21 and name $26-29.
+ ; Swing lines use $22-25. Use the two columns between the
+ ; pause lettering and P2's attack web, one row per tile pair.
  lda #$0000
  sta.l !Badge
  sep #$20
@@ -436,13 +504,42 @@ HudDMA:
  lda #$D240
  sta $4302
  sep #$20
- %upload($0220,$40)
+ %upload($1EA0,$40)
+ %upload($1FA0,$40)
  rep #$20
  jml $82B929
-; Both layouts reserve 40 sprites. The stock HUD refreshes only
-; slots 0-31, leaving the tail of P1's target, P2's entire target
-; and both CPU labels behind. Retire these once on the last life.
+; The stock HUD refreshes only slots 0-31. The remaining eight
+; can contain targets, CPU labels or recycled gameplay sprites.
 SurvivorHUD:
+ jsr RetireDuoHUD
+ ; The stock assist update only writes the Y coordinate and tile
+ ; number. Restore X and attributes in the old P1 name slot too.
+ lda #$E088
+ sta $017C
+ lda #$3206
+ sta $017E
+ ; Restore the stock icon's palette now that OBJ 2 is available.
+ lda $0B0E
+ bmi .done
+ lda #$0200
+ tsb $A6
+.done
+ rtl
+ParkHUD:
+ jsr RetireDuoHUD
+ lda $0A0E
+ cmp #$001A
+ bne .done
+ ; The gun scene has no HUD. Retire the front 32 slots too.
+ ldx #$007C
+ lda #$E020
+.hide
+ sta.w $00FC,x
+ dex #4
+ bpl .hide
+.done
+ rtl
+RetireDuoHUD:
  stz !Active
  stz $0304
  ldx #$001C
@@ -457,13 +554,7 @@ SurvivorHUD:
  stz $1F56
  lda #$0000
  sta.l !Badge
- ; Restore the stock icon's palette now that OBJ 2 is available.
- lda $0B0E
- bmi .done
- lda #$0200
- tsb $A6
-.done
- rtl
+ rts
 assert pc() < $EFB000
 ; Keep the native variable-width player shadow in single player.
 org $82C46E
@@ -483,7 +574,7 @@ org $EFD000
  incbin "partner.bin"
 assert pc() == $EFD240
  incbin "badge.bin"
-assert pc() == $EFD280
+assert pc() == $EFD2C0
 
 ; $82BD15 already zeroed the high table. Three small on-screen
 ; sprites need only their low words. Retain $C419 for clipping.

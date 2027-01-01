@@ -17,14 +17,17 @@ def optimize(rom,dest):
                 ptr=pc(a)
                 x0,x1,y0,y1=unpack_from('<4h',rom,ptr)
                 pieces=[]
-                for i in range(30):
+                # Venom's extended attack includes a trail of small
+                # pieces beyond the ordinary 29-piece plan limit.
+                extended = 2*f==0x158 and not vertical
+                for i in range(34 if extended else 30):
                     flag,dx,dy,tile=unpack_from('<HhhH',rom,ptr+11+i*8)
                     if flag&0x8000:
                         if pieces and not (vertical and len(pieces)>16):
                             # Include the clipped versions used by Shriek and the dumpster.
-                            edge = 0x350<=2*f<=0x43a or 0x52a<=2*f<=0x53e
+                            edge = 0x21e<=2*f<=0x246 or 0x350<=2*f<=0x43a or 0x52a<=2*f<=0x53e
                             kind=1 if vertical or (not edge and (a>=0x888000 or len(pieces)>16)) else 2 if 0x3fa<=2*f<=0x43a else 0
-                            key=(kind,tuple(pieces))
+                            key=(3 if extended else kind,tuple(pieces))
                             label=plans.setdefault(key,'Pose'+str(len(plans)))
                         break
                     if flag not in (0,255):break
@@ -64,6 +67,11 @@ def optimize(rom,dest):
     used=0
     for (fallback,pieces),name in plans.items():
         vertical_clip=fallback==2
+        bounded=fallback==3
+        if bounded:
+            # Masks are eight bytes even if the small tail extends
+            # beyond the 29th slot. It must have no more large bits.
+            assert not any(t[3] for t in pieces[29:])
         fallback=fallback==1
         strip=not vertical_clip and not fallback and len(pieces)<=25 and all(t[3] for t in pieces)
         size=98+len(pieces)*(20 if fallback else 84 if strip else 115)
@@ -80,7 +88,7 @@ def optimize(rom,dest):
         assert max(xs)-min(xs)<256 and max(ys)-min(ys)<256
         # Negative Y is legal down to -32. The packed add wraps Y.
         out+=[name+':',' ldy $70',' cpy '+imm(513-4*len(pieces)),' bcc .space',
-              ' jml SlowDraw','.space',' lda $62',' clc',' adc '+imm(min(xs)),
+              ' brl .edge' if bounded else ' jml SlowDraw','.space',' lda $62',' clc',' adc '+imm(min(xs)),
               ' cmp '+imm(256-max(xs)+min(xs)),' bcs .clip',
               ' lda $68',' clc',' adc '+imm(min(ys)+32),
               ' cmp '+imm(256-max(ys)+min(ys)),' bcc .ok',' brl .edge','.clip',' brl .edge','.ok']
@@ -91,10 +99,23 @@ def optimize(rom,dest):
         fold=top<256 and len(pieces)>=6
         if fold:
             out+=[' lda $6C',' cmp '+imm(512-top),' bcc +',' jml SlowDraw','+',' ora $6A',' sta $6C']
-        for i,(dx,dy,tile,flag) in enumerate(pieces):
-            out+=[' lda '+imm(dx+256*dy),' clc',' adc $64',
-                  ' sta.w $%04X,y'%(252+i*4),' lda '+imm(tile),' clc',' adc $6C',
-                  *([] if fold else [' eor $6A']),' sta.w $%04X,y'%(254+i*4)]
+        # All pieces are onscreen here. Accumulate deltas between
+        # adjacent OAM words instead of reloading the base each time.
+        for col,base,values in [(252,'$64',[x+256*y for x,y,_,_ in pieces]),
+                                (254,'$6C',[t for _,_,t,_ in pieces])]:
+            xor = col==254 and not fold
+            for i,v in enumerate(values):
+                if not i or xor:
+                    out+=[' lda '+base]
+                    delta=v
+                else:
+                    delta=v-values[i-1]
+                if delta in (1,2):
+                    out+=[' inc']*delta
+                elif delta:
+                    out+=[' clc',' adc '+imm(delta)]
+                if xor:out+=[' eor $6A']
+                out+=[' sta.w $%04X,y'%(col+i*4)]
         if any(flags):
             out+=[' lda '+imm(idx*32),' sta $66',' lda '+imm(len(pieces)),' jml FinishDraw']
         else:
@@ -108,21 +129,32 @@ def optimize(rom,dest):
         if fallback:
             out+=[' jml SlowDraw']
             continue
-        if strip:
+        if strip or bounded:
             # Check Y just once. High bits for negative X must be set
             # individually. Size bits depend only on the emitted count.
             out+=[' lda $68',' clc',' adc '+imm(min(ys)+32),
                   ' cmp '+imm(256-max(ys)+min(ys)),' bcc +',' jml SlowDraw','+',
-                  ' lda $64',' and #$FF00',' sta $66',' tyx']
+                  # Clipped X can borrow from the packed Y in $64.
+                  ' lda $68',' xba',' and #$FF00',' sta $66',' tyx']
+            if bounded:
+                large_count=sum(bool(t[3]) for t in pieces)
+                assert all(bool(t[3])==(i<large_count) for i,t in enumerate(pieces))
             for i,(dx,dy,tile,large) in enumerate(pieces):
+                if bounded:
+                    # The 33-piece pose has one large prefix. Save the
+                    # visible prefix size before emitting the small tail.
+                    if i==large_count:
+                        out+=[' txa',' sec',' sbc $70',' asl #3',' sta $64']
+                    out+=[' cpx #$0200',' bcc +',
+                          ' jml StripDone' if large else ' jml MixedDone','+']
                 skip='.skip'+str(i)
                 out+=[' lda $62',' clc',' adc '+imm(dx),' cmp #$0100',' bcc +',
-                      ' cmp #$FFF1',' bcc '+skip,' pha',' lda.l HighIndex,x',' tay',
+                      ' cmp '+imm(-15 if large else -7),' bcc '+skip,' pha',' lda.l HighIndex,x',' tay',
                       ' lda.l HighBits,x',' ora $02FC,y',' sta $02FC,y',' pla',' and #$00FF',
                       '+',' ora $66',' clc',' adc '+imm(256*dy),' sta.w $00FC,x',
                       ' lda '+imm(tile),' clc',' adc $6C',' eor $6A',' sta.w $00FE,x',
                       ' inx #4',skip]
-            out+=[' jml StripDone']
+            out+=[' jml MixedDone' if bounded else ' jml StripDone']
             continue
         out+=[' tyx']
         for dx,dy,tile,large in pieces:
@@ -137,7 +169,8 @@ def optimize(rom,dest):
             out+=['+',' lda #$0000' if large else ' bra +',label]
             if large:out+=[' ora.l HighBits+2,x']
             out+=[' sta $66',' lda.l HighIndex,x',' tay',' lda $66',' ora $02FC,y',' sta $02FC,y',
-                  '+',' inx #4',label.replace('.hi','.skip')]
+                  '+',' inx #4']
+            out+=[label.replace('.hi','.skip')]
         out+=[' stx $70',' txa',' lsr',' lsr',' sta $72',' jml $82C187']
     out+=['assert pc() <= $%02XFFFF'%bank]
     (dest/'generated.asm').write_text('\n'.join(out)+'\n',encoding='ascii')

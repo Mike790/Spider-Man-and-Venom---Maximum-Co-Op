@@ -1,6 +1,8 @@
 # Spider-Man and Venom · Maximum Co-Op
 
-**Development build v0.21** · See [results and next steps](PROGRESS.md).
+**Development build v0.26** · See [results and next steps](PROGRESS.md).
+
+Co-op sprint scrolling now keeps pace in both directions. Alleyway's four-boss fight uses fewer sprite slots and misses fewer updates. All four enemies retain their original size, artwork and moves. Some flicker remains when the fighters overlap. Start from a fresh boot when switching versions.
 
 ## Play
 

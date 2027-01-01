@@ -58,6 +58,28 @@ for index,stage in enumerate(ids):
     assert w(0x1e1a)==(case==3) and w(0x1e16)==2*(case in (0,3))
     if stage!=12:
         assert bool(duo or w(0x1f3a))==(case in (1,3))
+    if '--hud' in sys.argv and case in (1,3) and stage!=12:
+        # Wait through the long scripted HQ and finale entrances.
+        v=core.retro_get_memory_data(3)
+        assert v, 'Use Snes9x for video memory checks'
+        def pair(t):return c.string_at(v+t*32,64)
+        checked=0
+        for j in range(600):
+            run(5)
+            if not w(0x1e24) or w(0x1e26) or w(0x1f2e) or w(0x1f0d6):
+                continue
+            if w(0xaca)&8192 or w(0xfc)!=0x1020:
+                continue
+            assert pair(0x1ea)==data[0x37d240:0x37d280]
+            assert pair(0x1fa)==data[0x37d280:0x37d2c0]
+            for player,base in enumerate((0,4)):
+                face=0x1522b2+128*(player^(case==3))
+                assert pair(base)+pair(base+16)==data[face:face+128],(stage,j,player)
+                assert w(0x132+56*player) in (0x33fa,0x33fb)
+            assert w(0x18e)==0x33ea
+            checked+=1
+            if checked==40:break
+        assert checked==40,(stage,checked)
     if stage>=0x36:
         assert w(0x1f32)
         # Simulate the completed encounter. Leave the real exit code in charge.
