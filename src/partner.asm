@@ -493,9 +493,8 @@ PausePose:
  sta $62
  jml PauseNative
 .duo
- ; Reserve already starts the paused world at slot 40. Draw only
- ; the five big letters. The eight trailing native objects point
- ; into the co-op HUD and P2 attack tiles.
+ ; Use the hidden target panels (slots 30-35) for the letters.
+ ; Slots 36-39 still belong to the two live CPU indicators.
  lda $68
  sec
  sbc #$0010
@@ -505,19 +504,23 @@ PausePose:
  ldx #$33E0
 !n = 0
 while !n < 5
- sta.w $019C+(!n*4)
- stx.w $019E+(!n*4)
+ sta.w $0174+(!n*4)
+ stx.w $0176+(!n*4)
  clc
  adc #$0010
  inx
  inx
 !n #= !n+1
 endwhile
- lda #$02AA
- sta $0306
- lda #$00B4
+ ; Reassert size bits on every step, including reverse ticks
+ ; after PauseWait clears the flag. Start world OAM at slot 40.
+ lda #$A200
+ sta $0302
+ lda #$002A
+ sta $0304
+ lda #$00A0
  sta $70
- lda #$002D
+ lda #$0028
  sta $72
  jml PauseReturn
 assert pc() < $C0F900

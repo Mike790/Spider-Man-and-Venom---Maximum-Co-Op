@@ -1,3 +1,11 @@
+## v0.27
+
+During a co-op pause, DuoHUD skips both target records at $1F40 and $1F4A and their countdowns at $1F44 and $1F4E. PausePose draws the five large letters in slots 30–34 ($0174–$0187), hides slot 35 and restores $0302/$0304 to $A200/$002A on each slide step. CPU labels retain slots 36–39. The world starts at slot 40 instead of 45. The native solo pause path is unchanged.
+
+The $18E and $3A4 pose descriptors and sheets are repacked in place. No new persistent RAM or VRAM allocation.
+
+---
+
 ## v0.26
 
 Bit 15 of HudPads at $7F:F0DC records the compact layout selected for the final Alleyway arena when the assist icon and count are hidden. Panels occupy OAM slots 28–33. CPU badges use two slots each starting at 34. Pause still reserves 40 slots and normal gameplay reverts to the standard layout whenever the assist icon is in use.

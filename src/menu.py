@@ -44,6 +44,7 @@ GLYPHS.update(dict(zip("3456<>", [
     [31,16,16,30,1,1,30], [14,16,16,30,17,17,14],
     [0,2,4,8,4,2,0], [0,8,4,2,4,8,0]])))
 
+GLYPHS["7"] = [31,1,2,4,8,8,8]
 GLYPHS["8"] = [14,17,17,14,17,17,14]
 
 def layout(cursor, hero, mode, unlimited):
@@ -105,7 +106,7 @@ def layout(cursor, hero, mode, unlimited):
         text(">",164,8,x=228)
     if cursor==4:bar(16,174,224,12,4)
     text(("START  PLAY","START  PLAY    P2 CPU ON","START  PLAY","START  TOGGLE","START  CONFIRM")[cursor],198,9)
-    text("V0.26.1",198,10,x=226)
+    text("V0.27",198,10,x=222)
     # Compact mixed-case credit below the controls, with space for the y descender.
     credit = "Mod by XeroShinobi"
     tiny = {

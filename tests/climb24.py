@@ -51,9 +51,9 @@ for t in range(620):
 assert len(seen)==3
 key(8)
 run(48,snap=shot('climb24-pause'))
-assert w(0x1f0da)==1 and w(0x306)&0x3ff==0x2aa
-assert [w(0x19e+i*4) for i in range(5)]==list(range(0x33e0,0x33ea,2))
-assert not any(w(0x1b2+i*4)==0x33ea+i for i in range(6))
+assert w(0x1f0da)==1 and w(0x302)==0xa200 and w(0x304)==0x2a
+assert [w(0x176+i*4) for i in range(5)]==list(range(0x33e0,0x33ea,2))
+assert w(0x188)==0xe020
 for cpu in (0,1):
     key(4)
     check()

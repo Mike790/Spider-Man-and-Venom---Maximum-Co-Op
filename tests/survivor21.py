@@ -62,6 +62,30 @@ def shot(name):
  run(1,snap=name if '--shots' in sys.argv else None)
 shot('pair21')
 s=save()
+# Pause with two populated panels and an assist, then return to
+# exactly this state for the independent last-life scenarios.
+key(8)
+run(40)
+assert w(0x1f0da)==1
+timers=w(0x1f44),w(0x1f4e)
+assert min(timers)>0
+for cpu in (1,0,1):
+ if cpu!=w(0x1e1e):key(4)
+ run(24)
+ assert w(0x194)==(0x10e2 if cpu else 0xe020)
+ assert (w(0x1f44),w(0x1f4e))==timers
+ assert w(0x302)==0xa200 and w(0x304)==0x2a and w(0x188)==0xe020
+ for j in range(5):
+  assert w(0x174+4*j)==0x285c+16*j and w(0x176+4*j)==0x33e0+2*j
+shot('panels27-paused')
+key(8)
+for j in range(45):
+ run(1)
+ if w(0x174)==0x2220 and w(0x180)==0x22a0:break
+assert j<44 and not w(0x1f0da) and w(0x304)&255==0xaa
+assert [w(a) for a in (0x17a,0x17e,0x186,0x18a)]==[0x3242,0x3244,0x3226,0x3228]
+shot('panels27-resumed')
+print('PASS pause with both targets',h)
 for out in (2,1):
  restore(s)
  if out==1:

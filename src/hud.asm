@@ -315,6 +315,18 @@ DuoHUD:
  lda #$1888
  sta $0170
 .enemy
+ ; The pause animation rebuilds the high table each step. Retire
+ ; both panels together and leave their timers and DMA jobs alone.
+ lda.l !Paused
+ beq +
+ lda #$E020
+!n = 0
+while !n < 6
+ sta.w $0174+(!n*4)
+!n #= !n+1
+endwhile
+ jmp DrawBadges
++
  %target($1F40,$0174,$20,$40,$42,$7FF080,$0001)
  %target($1F4A,$0180,$A0,$20,$26,$7FF086,$0002)
  lda.l !HudPads

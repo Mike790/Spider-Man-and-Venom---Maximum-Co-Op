@@ -1,3 +1,11 @@
+# Maximum Co-Op v0.27
+
+- Reproduced partial enemy names and bars when pausing with both panels live. The slide rebuilt sprite size bits while retaining parts of the old panels. Both target timers now freeze, the five letters use the space until the slide ends, and the panels return on resume. The CPU controls and assist remain available.
+- During the transition from Chase to Times Square, three frames lost pixels where both heroes fell across the same rows as the flying enemy and flames. Even the original layouts exceeded the scanline budget in co-op. Adjusted the tiles for fallen Venom and the flying enemy while preserving every visible source pixel. All three frames now match a reference with the sprite limit lifted.
+- For future graphics work, run tests/scenes27.py and tests/menu261.py when changing layouts. Check hard-coded sprite tables and partial sheet uploads as well as the normal pose renderer. A full uninterrupted campaign and physical console validation remain open.
+
+---
+
 # Maximum Co-Op v0.26.1
 
 The v0.26 combat repack changed Spider-Man's standing pose $60, including two 8x8 pieces. Menu DMA loaded the new sheet while its sprite table still described the original tiles. The build now generates positions, tile indices, mirror offsets and size bits from the same repacked pose descriptors used for gameplay. Venom's $14A pose remains unchanged.

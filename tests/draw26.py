@@ -5,7 +5,7 @@ import sys
 import tempfile
 import emu as e
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from src.repack import pc, MIXED
+from src.repack import pc, LAYOUTS, MIXED
 
 rom=bytearray(Path(sys.argv[1]).read_bytes())
 def put(addr,raw):
@@ -56,7 +56,7 @@ def check(action,x,flip,start):
     assert actual==expected,(hex(action),x,flip,start,len(actual),len(expected),actual[:2],expected[:2])
 
 cases=0
-for action in [0x21e,0x158,*MIXED]:
+for action in [*LAYOUTS,*MIXED,0x220,0x22e,0x234,0x246,0x158]:
     for x in (-15,-3,0,33,120,249,265):
         for flip in (0,1):
             for start in ([36,95,96,107,116,123,127,128] if action==0x158 else [36,37]):

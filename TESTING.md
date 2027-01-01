@@ -1,3 +1,20 @@
+# Validation · version 0.27
+
+- Snes9x and Mesen-S passed pause21.py and menu261.py. Both also passed the populated two-target pause, CPU toggle, resume and last-life checks in survivor21.py and the active web lines in climb24.py. Tested both lead orders on Snes9x, Spider-Man first for survivor21.py and Venom first for climb24.py on Mesen-S.
+- Snes9x passed arena26.py with the compact Alleyway HUD, lab22.py 0 1 0 --direct --near-ko --shot through the gun scene into Rooftop 2, and finale17.py with 1 1 0 and 0 1 1 through the final fights, full or skipped ending and relaunch. LakeSnes draw26.py passed 980 renderer cases.
+- scenes27.py compared 11,360 Snes9x displays including the opening and both leads on New York Street, The Hall, Chase into Times Square, Fantastic 4 HQ, Prospect Park, The End and Ruined Boys Home. All matched the reference. This covers sampled sequences, not an uninterrupted campaign.
+
+For the scene comparison, build the normal ROM first. From the repository root, create a separate local reference with the same tools and input, leaving the original sprite sheets and descriptors intact.
+
+```text
+python -c "import build; build.repack = lambda base: base; build.build()" BASE.sfc --asar ASAR --flips FLIPS --out build/reference
+python tests/scenes27.py SNES9X_CORE NORMAL_ROM REFERENCE_ROM
+```
+
+Use the Snes9x libretro core. Only the reference process enables its reduced-flicker option. The test compares frame hashes with normal sprite limits on the candidate. Chase frames 1537, 1539 and 1541 with Spider-Man first exposed the missing pixels in the previous layouts.
+
+---
+
 # Validation · version 0.26.1
 
 Run python tests/menu261.py CORE ROM V025_ROM with Snes9x or Mesen-S. This compares both character selections and all five menu rows with the cold-boot v0.25 screen, excluding the version label only. Both cores matched on all seven captures. The same check reproduces the v0.26 regression. The opening co-op gameplay frame after selecting Venom also matched v0.26 on both cores.

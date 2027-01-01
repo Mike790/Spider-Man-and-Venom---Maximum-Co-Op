@@ -8,6 +8,8 @@ def modes():
     key(8)
     run(46)
     assert w(0x1f0da) and w(0x194)==0x10e2
+    assert w(0x302)==0xa200 and w(0x304)==0x2a and w(0x188)==0xe020
+    assert [w(0x176+4*i) for i in range(5)]==list(range(0x33e0,0x33ea,2))
     key(4)
     assert w(0x194)==0xe020
     key(8)

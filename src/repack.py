@@ -4,15 +4,17 @@ from struct import pack_into, unpack_from
 # Top-left offsets of 16x16 squares covering each silhouette. The
 # search was done offline. Only layout coordinates are stored here.
 LAYOUTS = {
+    # Times Square after Chase. Keep the trailing leg in one square
+    # where both fallen heroes and the jet flames share scanlines.
+    0x3a4: [
+        (-56, -35), (-49, -23), (-40, -39), (-36, -19), (-34, -34),
+        (-24, -48), (-23, -18), (-22, -2), (-19, -32), (-8, -46),
+        (-7, -18), (-6, 9), (-3, -34), (4, -11), (9, -26),
+    ],
     0x074: [
         (-16, -5), (0, -8), (3, -17), (-15, -21), (9, -33),
         (-7, -37), (4, -49), (-2, -53), (16, -65), (0, -65),
         (22, -69), (6, -81), (22, -85),
-    ],
-    0x18e: [
-        (-34, 1), (-7, 0), (9, 0), (34, 0), (18, -1),
-        (-48, -4), (-18, -8), (-32, -15), (-13, -16), (3, -16),
-        (-41, -20), (-25, -24), (2, -32),
     ],
     0x21e: [
         (4, -70), (20, -70), (-14, -54), (2, -54), (18, -54),
@@ -70,6 +72,14 @@ LAYOUTS = {
 # Mixed 8x8 and 16x16 layouts. Store size explicitly so an edge
 # fragment only consumes a single fetch on the rows it intersects.
 MIXED = {
+    # Fallen Venom. A single small piece fills the gap between
+    # torso and legs without a second tile on the crowded rows.
+    0x18e: [
+        (-48, -4, 16), (-41, -16, 16), (-34, 12, 16), (-32, 0, 16),
+        (-25, -16, 16), (-9, -15, 16), (-8, 1, 16), (0, -24, 16),
+        (7, -9, 16), (8, 7, 16), (20, 0, 16), (34, 0, 16),
+        (-16, 0, 8),
+    ],
     0x226: [
         (19, -78, 16), (2, -67, 16), (16, -62, 16), (-10, -58, 16),
         (5, -51, 16), (-11, -42, 16), (6, -35, 16), (-10, -35, 16),

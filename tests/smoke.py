@@ -18,6 +18,11 @@ last=None
 @c.CFUNCTYPE(B,U,P)
 def env(cmd,data):
     global fmt
+    if cmd==15 and '--reference-sprites' in sys.argv:
+        item=c.cast(data,c.POINTER(c.c_char_p))
+        if item[0]==b'snes9x_reduce_sprite_flicker':
+            item[1]=b'enabled'
+            return True
     if cmd==10:
         fmt=U.from_address(data).value
         return True
