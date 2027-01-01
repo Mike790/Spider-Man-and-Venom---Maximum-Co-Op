@@ -1,3 +1,9 @@
+# Validation · version 0.26.1
+
+Run python tests/menu261.py CORE ROM V025_ROM with Snes9x or Mesen-S. This compares both character selections and all five menu rows with the cold-boot v0.25 screen, excluding the version label only. Both cores matched on all seven captures. The same check reproduces the v0.26 regression. The opening co-op gameplay frame after selecting Venom also matched v0.26 on both cores.
+
+---
+
 # Validation · version 0.26
 
 Run the scripts below from tests with CORE and ROM pointing at the libretro DLL and built game. The LakeSnes tests instead run from the local probe directory.

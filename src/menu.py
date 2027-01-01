@@ -1,6 +1,7 @@
 """Compile the setup screen to SNES BG1 tile data and maps. No runtime dependencies."""
 from pathlib import Path
-from struct import pack, unpack_from
+from struct import pack
+from src.repack import pose
 
 # 5 x 7, row-major, most significant pixel on the left.
 GLYPHS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ12-: .", [
@@ -104,7 +105,7 @@ def layout(cursor, hero, mode, unlimited):
         text(">",164,8,x=228)
     if cursor==4:bar(16,174,224,12,4)
     text(("START  PLAY","START  PLAY    P2 CPU ON","START  PLAY","START  TOGGLE","START  CONFIRM")[cursor],198,9)
-    text("V0.26",198,10,x=222)
+    text("V0.26.1",198,10,x=226)
     # Compact mixed-case credit below the controls, with space for the y descender.
     credit = "Mod by XeroShinobi"
     tiny = {
@@ -124,7 +125,7 @@ def layout(cursor, hero, mode, unlimited):
         x += width+1
     return img
 
-def compile_menu(base, dest):
+def compile_menu(packed, dest):
     tiles = {}
     maps = bytearray()
     for k in range(34):
@@ -163,21 +164,18 @@ def compile_menu(base, dest):
     (dest/'tiles.bin').write_bytes(b''.join(tiles))
     (dest/'pal.bin').write_bytes(pack('<16H',*palette))
     (dest/'maps.bin').write_bytes(maps)
-    # Use the cartridge's standing poses directly. The extra OAM table
-    # sets size=large for each of the 16x16 pieces.
-    oam=bytearray([0,224,0,0]*128+[170]*32)
-    def pc(a):return ((a>>1)&0x3f8000)+(a&32767)
+    # Menu DMA reads the repacked sheets. Match their tile order,
+    # offsets and individual size bits, including mirrored pieces.
+    oam=bytearray([0,224,0,0]*128+[0]*32)
     n=0
-    for index,(pose,x,y) in enumerate([(0x60,28,136),(0x14A,221,126)]):
-        at=pc(0x808180)+3*pose//2
-        p=pc(int.from_bytes(base[at:at+3],'little'))+11
-        while True:
-            flags,dx,dy,tile=unpack_from('<HhhH',base,p)
-            if flags==0x8000:break
-            assert flags==0xff and n<32
-            px=x-16-dx if index else x+dx
+    for index,(action,x,y) in enumerate([(0x60,28,136),(0x14A,221,126)]):
+        _,sheet,parts=pose(packed,action)
+        assert sheet==(0x4c200,0x7d13a)[index]  # menu.asm DMA sources
+        for size,dx,dy,tile in parts:
+            assert n<32
+            px=x-size-dx if index else x+dx
             oam[4*n:4*n+4]=bytes([px&255,y+dy,tile+64*index,0x72 if index else 0x30])
-            if px<0:oam[512+n//4]|=1<<(2*(n%4))
-            p+=8
+            bits=(2 if size==16 else 0) | ((px>>8)&1)
+            oam[512+n//4]|=bits<<(2*(n%4))
             n+=1
     (dest/'oam.bin').write_bytes(oam)

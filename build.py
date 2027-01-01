@@ -6,7 +6,7 @@ from src.optimize import optimize
 from src.repack import repack
 
 ROOT = Path(__file__).resolve().parent
-NAME = "Spider-Man and Venom - Maximum Co-Op v0.26"
+NAME = "Spider-Man and Venom - Maximum Co-Op v0.26.1"
 BASE = "964d21996e385e032b5d18baf716692ba1db780245cd71956c212045c1b8eb9a"
 TOOLS = {
     "asar": ("https://github.com/RPGHacker/asar/releases/download/v1.91/asar191.zip",
@@ -63,8 +63,8 @@ def build():
     with tempfile.TemporaryDirectory() as temp:
         d=Path(temp)
         for path in (ROOT/"src").glob("*.asm"):shutil.copy(path,d)
-        compile_menu(base,d)
         packed=repack(base)
+        compile_menu(packed,d)
         optimize(packed,d)
         (d/"base.sfc").write_bytes(base)
         (d/"game.sfc").write_bytes(packed+bytes(2097152))

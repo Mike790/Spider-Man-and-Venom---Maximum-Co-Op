@@ -1,3 +1,9 @@
+# Maximum Co-Op v0.26.1
+
+The v0.26 combat repack changed Spider-Man's standing pose $60, including two 8x8 pieces. Menu DMA loaded the new sheet while its sprite table still described the original tiles. The build now generates positions, tile indices, mirror offsets and size bits from the same repacked pose descriptors used for gameplay. Venom's $14A pose remains unchanged.
+
+---
+
 # Maximum Co-Op v0.26
 
 The Deep uses action $30 on a left sprint. The old $38 check limited the camera to two pixels per update for two runners moving left at four. GroupFollow checks signed horizontal strides instead. It retains the midpoint filter and protects the trailing player on both sides. The Lab and Climb retain their own follow logic.
