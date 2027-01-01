@@ -1,5 +1,6 @@
 """Controller-only Climb HUD regression. CORE ROM VENOM_FIRST [--shots]."""
 from smoke import c, core, data, run, sys, word as w
+from pause_art import check_pause_art
 
 hero = int(sys.argv[3])
 v = core.retro_get_memory_data(3)
@@ -53,7 +54,7 @@ key(8)
 run(48,snap=shot('climb24-pause'))
 assert w(0x1f0da)==1 and w(0x302)==0xa200 and w(0x304)==0x2a
 assert [w(0x176+i*4) for i in range(5)]==list(range(0x33e0,0x33ea,2))
-assert w(0x188)==0xe020
+check_pause_art()
 for cpu in (0,1):
     key(4)
     check()

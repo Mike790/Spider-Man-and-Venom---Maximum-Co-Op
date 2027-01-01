@@ -1,3 +1,13 @@
+# Validation · version 0.27.1
+
+The pause_art.py helper decodes all 13 pieces from the native solo descriptor and compares the expected colors with a settled co-op video frame. The v0.27 control failed on 317 pixels in the two-target test. All 951 visible pixels matched in v0.27.1.
+
+- Snes9x and Mesen-S passed pause21.py, climb24.py and survivor21.py with both lead characters. The latter checks the restored P1 name and healthbar bytes on cores that expose VRAM. Both cores passed menu261.py against v0.25.
+- Snes9x passed arena26.py including the paused compact Alleyway HUD. Mesen-S passed five repeated pause and resume cycles on New York Street.
+- Checks cover the settled sign in the tested scenes. No physical console run or full campaign replay for this hotfix.
+
+---
+
 # Validation · version 0.27
 
 - Snes9x and Mesen-S passed pause21.py and menu261.py. Both also passed the populated two-target pause, CPU toggle, resume and last-life checks in survivor21.py and the active web lines in climb24.py. Tested both lead orders on Snes9x, Spider-Man first for survivor21.py and Venom first for climb24.py on Mesen-S.

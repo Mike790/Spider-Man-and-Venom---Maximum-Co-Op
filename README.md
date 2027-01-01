@@ -1,8 +1,8 @@
 # Spider-Man and Venom · Maximum Co-Op
 
-**Development build v0.27** · See [results and next steps](PROGRESS.md).
+**Development build v0.27.1** · See [results and next steps](PROGRESS.md).
 
-In two-player mode, pausing temporarily hides both enemy panels so the PAUSE lettering has room. The panels return when play resumes, with their display timers preserved. This build also fixes missing pixels on the fallen heroes during the transition from Chase to Times Square.
+Version 0.27.1 restores the missing bottom row of the PAUSE lettering in two-player mode. Pausing temporarily hides both enemy panels. The panels return when play resumes, with their display timers preserved. This build also fixes missing pixels on the fallen heroes during the transition from Chase to Times Square.
 
 Co-op sprint scrolling now keeps pace in both directions. Alleyway's four-boss fight uses fewer sprite slots and misses fewer updates. All four enemies retain their original size, artwork and moves. Some flicker remains when the fighters overlap. Start from a fresh boot when switching versions.
 

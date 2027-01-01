@@ -106,7 +106,7 @@ def layout(cursor, hero, mode, unlimited):
         text(">",164,8,x=228)
     if cursor==4:bar(16,174,224,12,4)
     text(("START  PLAY","START  PLAY    P2 CPU ON","START  PLAY","START  TOGGLE","START  CONFIRM")[cursor],198,9)
-    text("V0.27",198,10,x=222)
+    text("V0.27.1",198,10,x=226)
     # Compact mixed-case credit below the controls, with space for the y descender.
     credit = "Mod by XeroShinobi"
     tiny = {

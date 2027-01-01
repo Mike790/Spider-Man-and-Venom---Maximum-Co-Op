@@ -493,6 +493,23 @@ PausePose:
  sta $62
  jml PauseNative
 .duo
+ ; The last reverse tick must clear the entire 24-pixel sign.
+ ; Requeue a live P1 panel only after its tiles are no longer
+ ; visible. The target macro waits for the queued upload.
+ lda $68
+ bne .draw
+ lda $1F44
+ beq .off
+ lda $1F46
+ bmi .off
+ lda #$FFFF
+ sta $1F48
+ lda #$0001
+ tsb $1F54
+.off
+ lda #$FFF8
+ sta $68
+.draw
  ; Use the hidden target panels (slots 30-35) for the letters.
  ; Slots 36-39 still belong to the two live CPU indicators.
  lda $68
@@ -512,15 +529,40 @@ while !n < 5
  inx
 !n #= !n+1
 endwhile
+ ; Eight small pieces, including the native two-pixel gap
+ ; between the first and second. Use slot 35 and slots 40-46.
+ lda $68
+ and #$00FF
+ xba
+ ora #$0063
+ sta $0188
+ ldx #$3242
+ stx $018A
+ clc
+ adc #$000A
+!n = 0
+while !n < 7
+ sta.w $019C+(!n*4)
+ if !n == 3
+  ldx #$3252
+ else
+  inx
+ endif
+ stx.w $019E+(!n*4)
+ clc
+ adc #$0008
+!n #= !n+1
+endwhile
  ; Reassert size bits on every step, including reverse ticks
- ; after PauseWait clears the flag. Start world OAM at slot 40.
+ ; after PauseWait clears the flag. Start world OAM at slot 47.
  lda #$A200
  sta $0302
  lda #$002A
  sta $0304
- lda #$00A0
+ stz $0306
+ lda #$00BC
  sta $70
- lda #$0028
+ lda #$002F
  sta $72
  jml PauseReturn
 assert pc() < $C0F900

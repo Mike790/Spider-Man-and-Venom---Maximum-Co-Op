@@ -1,6 +1,7 @@
 """Snes9x CORE ROM. Branch briefly to check badge layouts, then restore."""
 from alley25 import c, core, fight, key, restore, run, save, start, v, w
 from smoke import data
+from pause_art import check_pause_art
 
 def modes():
     orig=save()
@@ -8,7 +9,8 @@ def modes():
     key(8)
     run(46)
     assert w(0x1f0da) and w(0x194)==0x10e2
-    assert w(0x302)==0xa200 and w(0x304)==0x2a and w(0x188)==0xe020
+    assert w(0x302)==0xa200 and w(0x304)==0x2a
+    check_pause_art()
     assert [w(0x176+4*i) for i in range(5)]==list(range(0x33e0,0x33ea,2))
     key(4)
     assert w(0x194)==0xe020

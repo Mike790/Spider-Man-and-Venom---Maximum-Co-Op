@@ -1,5 +1,6 @@
 """Physical pause commands and repeated returns to setup without loading states."""
 from smoke import *
+from pause_art import check_pause_art
 w=word
 p,q=0xb3b,0x1e40
 def key(k):
@@ -13,6 +14,7 @@ def pause():
  key(8)
  run(48)
  assert w(0x1f0da)==1
+ if w(0x1e24):check_pause_art()
  t=w(0xa0)
  run(3)
  assert w(0xa0)==t

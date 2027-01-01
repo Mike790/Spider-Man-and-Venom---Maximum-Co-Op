@@ -1,3 +1,11 @@
+# Maximum Co-Op v0.27.1
+
+The v0.27 pause fix removed enemy panel fragments but left the word PAUSE cut off. The native sign has five 16x16 pieces and eight 8x8 pieces. The latter account for 317 of its 951 visible pixels. Co-op now draws all 13 pieces, borrows the hidden P1 target name and meter tiles during pause and reloads a live target when the sign exits. The CPU badges, player bar ends and P2 attack web keep their own tiles.
+
+Use the rendered pixel check in tests/pause_art.py when changing pause graphics. Checking only the five large sprites missed this bug in v0.27.
+
+---
+
 # Maximum Co-Op v0.27
 
 - Reproduced partial enemy names and bars when pausing with both panels live. The slide rebuilt sprite size bits while retaining parts of the old panels. Both target timers now freeze, the five letters use the space until the slide ends, and the panels return on resume. The CPU controls and assist remain available.

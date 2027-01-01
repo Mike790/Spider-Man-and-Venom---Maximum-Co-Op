@@ -1,3 +1,9 @@
+## Build 0.27.1 identity
+
+Apply the 283,389-byte v0.27.1 BPS to the clean unheadered US release (CRC32 7EF2BB0C). The 4,194,304-byte SFC has CRC32 0CD6A4FC and SHA-256 5b347e6632bd32aad2071ea4cdda54831d4489c5df16ee7b9154fe0d23005351. Patch SHA-256 592b98934726cf4ba5fef193ee980f714921ec35f363eb678381c00d7abd9d87. Start from a cold boot.
+
+---
+
 ## Build 0.27 identity
 
 Apply the 283,197-byte v0.27 BPS to the clean unheadered US release (CRC32 7EF2BB0C). The 4,194,304-byte SFC has CRC32 2B238AC7 and SHA-256 ff5608d82a07c5aa401bb2d180d246fec3de52d9fc8013e10d572cb847c0ca29. Patch SHA-256 60c1490428a8d52794ffc51e5d06b3b2d8adaa0664a69930cdd9ff45baed7760. Start from a cold boot because the sprite layouts have changed.

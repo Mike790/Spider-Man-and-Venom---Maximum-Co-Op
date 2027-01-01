@@ -1,3 +1,11 @@
+## v0.27.1
+
+The stock pause descriptor at $87:88AD references the sheet at $AA:9D32. PauseTiles at $EF:B490 routes its bottom row to VRAM words $0420 and $0520 during co-op pause. These are P1's hidden target name and healthbar. The final reverse step marks a valid P1 panel pending at $1F48 and sets bit 0 of $1F54 to restore its graphics before redisplay.
+
+The large pieces occupy OAM slots 30–34, the lower row uses 35 and 40–46, and CPU indicators keep 36–39. World drawing starts at slot 47 during the pause overlay only. The normal gameplay allocation is unchanged.
+
+---
+
 ## v0.27
 
 During a co-op pause, DuoHUD skips both target records at $1F40 and $1F4A and their countdowns at $1F44 and $1F4E. PausePose draws the five large letters in slots 30–34 ($0174–$0187), hides slot 35 and restores $0302/$0304 to $A200/$002A on each slide step. CPU labels retain slots 36–39. The world starts at slot 40 instead of 45. The native solo pause path is unchanged.

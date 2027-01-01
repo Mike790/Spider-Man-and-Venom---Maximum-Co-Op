@@ -115,11 +115,12 @@ ReserveWeb:
  rtl
 assert pc() < $EFB490
 
-; Pause uses five 16x16 sprites, starting at $01E0..$01E8.
-; Copy ten columns per row so a live P2 web survives resume.
+; The stock 32-tile DMA also supplies eight small pieces below
+; the five big ones. Route those to the hidden P1 target name
+; and meter, leaving both HUD edges, CPU badges and P2 web intact.
 org $82B98D
  jml PauseTiles
-org $EFB500
+org $EFB490
 PauseTiles:
  rep #$20
  lda !Active
@@ -132,11 +133,27 @@ PauseTiles:
  sep #$20
  lda #$01
  sta $420B
+ ; $AA:9E72, four tiles ($1EA..$1ED) then two ($1EE..$1EF).
+ ldx #$0420
+ stx $2116
+ ldx #$0080
+ stx $4305
+ sta $420B
+ ldx #$0520
+ stx $2116
+ ldx #$0040
+ stx $4305
+ sta $420B
+ ; Source now points at $AA:9F32, the second row of big tiles.
  ldx #$1F00
  stx $2116
- ldx #$9F32
- stx $4302
  ldx #$0140
+ stx $4305
+ sta $420B
+ ; $AA:A072, final two tiles ($1FA..$1FB).
+ ldx #$0540
+ stx $2116
+ ldx #$0040
 .send
  sep #$20
  stx $4305
